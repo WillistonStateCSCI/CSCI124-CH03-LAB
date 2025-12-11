@@ -1,0 +1,88 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: CH03PE08 Test A
+      id: ch03pe08-test-a
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH03PE08 Test A
+        setup-command: g++ CH03PE08.cpp -o test
+        command: "./test"
+        input: |-
+          25000
+          0
+          0
+          0
+        expected-output: Merchandise should be marked up by approximately 129.41%
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH03PE08 Test B
+      id: ch03pe08-test-b
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH03PE08 Test B
+        setup-command: g++ CH03PE08.cpp -o test
+        command: "./test"
+        input: |-
+          25000
+          12000
+          0
+          0
+        expected-output: Merchandise should be marked up by approximately 185.88%
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH03PE08 Test C
+      id: ch03pe08-test-c
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH03PE08 Test C
+        setup-command: g++ CH03PE08.cpp -o test
+        command: "./test"
+        input: |-
+          25000
+          12000
+          2000
+          0
+        expected-output: Merchandise should be marked up by approximately 195.29%
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH03PE08 Test D
+      id: ch03pe08-test-d
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH03PE08 Test D
+        setup-command: g++ CH03PE08.cpp -o test
+        command: "./test"
+        input: |-
+          25000
+          12000
+          2000
+          200
+        expected-output: Merchandise should be marked up by approximately 196.24%
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        CH03PE08-TEST-A_RESULTS: "${{steps.ch03pe08-test-a.outputs.result}}"
+        CH03PE08-TEST-B_RESULTS: "${{steps.ch03pe08-test-b.outputs.result}}"
+        CH03PE08-TEST-C_RESULTS: "${{steps.ch03pe08-test-c.outputs.result}}"
+        CH03PE08-TEST-D_RESULTS: "${{steps.ch03pe08-test-d.outputs.result}}"
+      with:
+        runners: ch03pe08-test-a,ch03pe08-test-b,ch03pe08-test-c,ch03pe08-test-d
