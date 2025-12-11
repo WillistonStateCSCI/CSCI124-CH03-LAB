@@ -77,6 +77,66 @@ jobs:
         comparison-method: contains
         timeout: 10
         max-score: 2
+    - name: CH03PE12 Test A
+      id: ch03pe12-test-a
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH03PE12 Test A
+        setup-command: g++ CH03PE12.cpp -o test
+        command: "./test"
+        input: |-
+          0
+          35
+          2 30
+        expected-output: 'The shortest distance between the cars is: 87.50 mile(s).'
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH03PE12 Test B
+      id: ch03pe12-test-b
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH03PE12 Test B
+        setup-command: g++ CH03PE12.cpp -o test
+        command: "./test"
+        input: |-
+          25
+          0
+          2 30
+        expected-output: 'The shortest distance between the cars is: 62.50 mile(s).'
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH03PE12 Test C
+      id: ch03pe12-test-c
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH03PE12 Test C
+        setup-command: g++ CH03PE12.cpp -o test
+        command: "./test"
+        input: |-
+          25
+          35
+          2 30
+        expected-output: 'The shortest distance between the cars is: 107.53 mile(s).'
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH03PE12 Test D
+      id: ch03pe12-test-d
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH03PE12 Test D
+        setup-command: g++ CH03PE12.cpp -o test
+        command: "./test"
+        input: |-
+          5
+          15
+          4 10
+        expected-output: 'The shortest distance between the cars is: 65.88 mile(s).'
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
@@ -84,5 +144,9 @@ jobs:
         CH03PE08-TEST-B_RESULTS: "${{steps.ch03pe08-test-b.outputs.result}}"
         CH03PE08-TEST-C_RESULTS: "${{steps.ch03pe08-test-c.outputs.result}}"
         CH03PE08-TEST-D_RESULTS: "${{steps.ch03pe08-test-d.outputs.result}}"
+        CH03PE12-TEST-A_RESULTS: "${{steps.ch03pe12-test-a.outputs.result}}"
+        CH03PE12-TEST-B_RESULTS: "${{steps.ch03pe12-test-b.outputs.result}}"
+        CH03PE12-TEST-C_RESULTS: "${{steps.ch03pe12-test-c.outputs.result}}"
+        CH03PE12-TEST-D_RESULTS: "${{steps.ch03pe12-test-d.outputs.result}}"
       with:
-        runners: ch03pe08-test-a,ch03pe08-test-b,ch03pe08-test-c,ch03pe08-test-d
+        runners: ch03pe08-test-a,ch03pe08-test-b,ch03pe08-test-c,ch03pe08-test-d,ch03pe12-test-a,ch03pe12-test-b,ch03pe12-test-c,ch03pe12-test-d
